@@ -1,8 +1,9 @@
 // ตัวบันทึกความคืบหน้าของนักเรียนลง Google Sheet
-// วิธีใช้: ใน Google Sheet กด ส่วนขยาย (Extensions) > Apps Script แล้ววางโค้ดนี้ทับทั้งหมด
+// วิธีใช้: สร้างโปรเจกต์ใหม่ที่ script.google.com วางโค้ดนี้ทับทั้งหมด แล้วใส่รหัส Sheet ที่ SHEET_ID
 // แล้วกด ทำให้ใช้งานได้ (Deploy) > การทำให้ใช้งานได้รายการใหม่ (New deployment) > เว็บแอป (Web app)
 // เรียกใช้ในฐานะ (Execute as) = ฉัน (Me) · ผู้ที่มีสิทธิ์เข้าถึง (Who has access) = ทุกคน (Anyone)
 
+const SHEET_ID = '1NyOv0SzSWOMaKngbqYzrejwy22XTeIBaoILIQkECXUo';
 const MAIN = 'ความคืบหน้า';
 const LOG = 'ประวัติ';
 const STEPS = ['1 คอมพิวเตอร์', '2 Claude Pro', '3 แอป Claude', '4 Avatar', '5 GitHub', '6 ส่งอีเมล'];
@@ -19,7 +20,7 @@ function doPost(e) {
     if (!fm) return out({ ok: false });
     const want = Array.isArray(d.done) ? d.done.slice(0, 6) : [];
 
-    const ss = SpreadsheetApp.getActiveSpreadsheet();
+    const ss = SpreadsheetApp.openById(SHEET_ID);
     const sh = sheet(ss, MAIN, HEAD);
     const log = sheet(ss, LOG, ['เวลา', 'รหัส FM', 'ชื่อ', 'สิ่งที่ทำ']);
     const now = new Date();
@@ -79,4 +80,10 @@ function clean(x) {
 
 function out(o) {
   return ContentService.createTextOutput(JSON.stringify(o)).setMimeType(ContentService.MimeType.JSON);
+}
+
+function setup() {
+  const ss = SpreadsheetApp.openById(SHEET_ID);
+  sheet(ss, MAIN, HEAD);
+  sheet(ss, LOG, ['เวลา', 'รหัส FM', 'ชื่อ', 'สิ่งที่ทำ']);
 }

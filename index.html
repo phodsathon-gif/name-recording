@@ -183,7 +183,7 @@ input:focus-visible{outline:3px solid var(--blue);outline-offset:1px}
 <script>
 {
 // วาง URL ของ Google Apps Script (ที่ลงท้ายด้วย /exec) ไว้ตรงนี้
-const SHEET_URL='';
+const SHEET_URL='https://script.google.com/macros/s/AKfycbyQN1_YtFrh5DlXxVOQweQUhu5S-uIc0R05X1fwA6jIBXcsICcvEB_zYfHi_XSWlxkt/exec';
 const items=[...document.querySelectorAll('#steps>li')],$=i=>document.getElementById(i);
 let me=null,done=[0,0,0,0,0,0],email='',open=0;
 const get=k=>{try{return JSON.parse(localStorage.getItem(k))}catch(e){return null}};
