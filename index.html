@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>เตรียมตัวก่อนเรียน</title>
+<meta name="claude:search" content="หน้าเช็กลิสต์ 6 ขั้นที่นักเรียนต้องเตรียมก่อนวันเรียนทำวิดีโอด้วย Claude ทำทีละขั้นแล้วกดว่าทำเสร็จ เริ่มด้วยการกรอกชื่อและรหัส มีแถบบอกความคืบหน้า มีวิดีโอสอนสมัคร Claude โหลดแอป สร้างตัวการ์ตูนด้วย ChatGPT และสมัคร GitHub พร้อมปุ่มคัดลอกคำสั่งและปุ่มโหลดโลโก้ โทนสีน้ำเงินกับส้ม คล้ายหน้าตั้งค่าเริ่มต้นใช้งานแอป">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Anuphan:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0b1530);--ink:light-dark(#0b1530,#eef2ff);--blue:#1d4ed8;--band:light-dark(#1d4ed8,#13245c);--soft:light-dark(#eef3ff,#132150);--line:light-dark(#d6e0fb,#24366f);--org:#f97316;--mute:light-dark(#4a5578,#a9b5da);--ok:light-dark(#15803d,#4ade80);--okbg:#15803d}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:17px/1.6 Anuphan,"Noto Sans Thai",Tahoma,sans-serif;overflow-x:clip}
+.band{padding-block:clamp(24px,4vw,48px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.wrap{max-width:860px;margin:0 auto}
+header{background:var(--band);color:#fff}
+h1{font-size:clamp(32px,6vw,48px);line-height:1.1;margin:0 0 8px;font-weight:700}
+.when{font-size:18px;margin:0 0 20px;opacity:.95}
+.when b{background:var(--org);color:#fff;padding:2px 10px;border-radius:6px;font-weight:700}
+.prog{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.bar{flex:1 1 220px;height:14px;background:rgba(255,255,255,.25);border-radius:99px;overflow:hidden}
+.bar i{display:block;height:100%;width:0;background:var(--org);border-radius:99px;transition:width .3s}
+.cnt{font-weight:700;font-size:18px}
+ol{list-style:none;margin:0;padding:0;display:grid;gap:12px}
+li{border:2px solid var(--line);border-radius:14px;background:var(--bg);overflow:hidden}
+li.open{border-color:var(--blue)}
+li.done{border-color:var(--ok)}
+.head{all:unset;box-sizing:border-box;display:flex;align-items:center;gap:14px;width:100%;padding:14px 16px;cursor:pointer;min-height:64px}
+.head:focus-visible{outline:3px solid var(--org);outline-offset:-3px}
+.num{flex:none;width:40px;height:40px;border-radius:50%;display:grid;place-items:center;font-weight:700;font-size:18px;background:var(--soft);color:var(--ink)}
+li.open .num{background:var(--blue);color:#fff}
+li.done .num{background:var(--okbg);color:#fff}
+.ttl{flex:1;font-weight:700;font-size:18px;line-height:1.35}
+.st{flex:none;font-size:14px;color:var(--mute)}
+li.done .st{color:var(--ok);font-weight:700}
+.body{display:none;padding:0 16px 18px 70px}
+li.open .body{display:block}
+.body p{margin:0 0 12px}
+.body ul{margin:0 0 14px;padding-left:20px}
+.body li{border:0;border-radius:0;background:none;overflow:visible;margin-bottom:6px}
+a{color:var(--blue);font-weight:700}
+:root[data-theme=dark] a{color:#93b4ff}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) a{color:#93b4ff}}
+.link{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:8px 16px;border:2px solid var(--blue);border-radius:10px;text-decoration:none;margin-bottom:14px}
+video{display:block;width:100%;max-width:640px;border-radius:10px;border:1px solid var(--line);margin:0 0 14px;background:#000}
+.prompt{background:var(--soft);border:2px solid var(--line);border-radius:10px;padding:14px;margin:0 0 10px;white-space:pre-wrap;font-size:16px;max-height:260px;overflow:auto}
+.logo{margin:0 0 18px}
+.logo img{display:block;width:100%;max-width:320px;height:auto;background:#fff;border:1px solid var(--line);border-radius:10px;padding:10px;margin-bottom:10px}
+button.tool{font:inherit;font-weight:700;min-height:48px;padding:10px 18px;border-radius:10px;border:2px solid var(--blue);background:var(--bg);color:var(--ink);cursor:pointer}
+button.tool.ok{border-color:var(--ok);color:var(--ok)}
+.note{font-size:15px;color:var(--mute)}
+.act{display:flex;gap:10px;flex-wrap:wrap}
+button.go{font:inherit;font-weight:700;min-height:48px;padding:10px 20px;border-radius:10px;border:0;background:var(--org);color:#fff;cursor:pointer}
+button.back{font:inherit;min-height:48px;padding:10px 18px;border-radius:10px;border:2px solid var(--line);background:transparent;color:var(--ink);cursor:pointer}
+button:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+.fin{display:none;margin-top:20px;padding:20px;border-radius:14px;background:var(--okbg);color:#fff;font-size:20px;font-weight:700;text-align:center}
+.fin.show{display:block}
+#login{max-width:520px}
+#login h2{font-size:26px;margin:0 0 6px}
+label{display:block;font-weight:700;margin:16px 0 6px}
+input{font:inherit;font-size:17px;width:100%;min-height:50px;padding:10px 14px;border:2px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink)}
+input:focus-visible{outline:3px solid var(--blue);outline-offset:1px}
+.err{color:#dc2626;font-weight:700;min-height:1.6em;margin:8px 0}
+:root[data-theme=dark] .err{color:#fca5a5}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .err{color:#fca5a5}}
+.who{display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center;margin:0 0 14px;font-size:17px}
+.who button{font:inherit;font-size:15px;background:none;border:0;color:#fff;text-decoration:underline;cursor:pointer;min-height:44px;padding:0}
+.sync{font-size:15px;color:var(--mute);margin:10px 0 0;min-height:1.5em}
+[hidden]{display:none!important}
+.reset{font:inherit;font-size:15px;background:none;border:0;color:var(--mute);text-decoration:underline;cursor:pointer;margin-top:18px;min-height:44px}
+@media(max-width:600px){.body{padding-left:16px}}
+@media(prefers-reduced-motion:reduce){.bar i{transition:none}}
+</style>
+</head>
+<body>
+<header class="band">
+<div class="wrap">
+<h1>สิ่งที่ต้องเตรียมก่อนวันเรียน</h1>
+<p class="when"><b>พุธ 23 ธ.ค. 2569</b> เวลา 13.00–16.00 น.</p>
+<div class="who" id="who" hidden><span id="whoname"></span><button id="logout" type="button">ไม่ใช่ฉัน / เปลี่ยนผู้ใช้</button></div>
+<div class="prog" id="prog" hidden><div class="bar"><i id="bar"></i></div><span class="cnt" id="cnt">ทำแล้ว 0 จาก 6 ข้อ</span></div>
+</div>
+</header>
+<main class="band">
+<div class="wrap">
+<form id="login" novalidate>
+<h2>กรอกชื่อและรหัส FM ก่อนเริ่ม</h2>
+<p class="note">ใช้ชื่อและรหัสเดิมทุกครั้งที่กลับมา ระบบจะจำว่าคุณทำถึงข้อไหนแล้ว</p>
+<label for="nm">ชื่อ-นามสกุล</label>
+<input id="nm" name="nm" autocomplete="name" required>
+<label for="fm">รหัส FM</label>
+<input id="fm" name="fm" autocomplete="off" required>
+<p class="err" id="lerr"></p>
+<button class="go" type="submit" id="lgo">เริ่มทำเช็กลิสต์</button>
+</form>
+<div id="app" hidden>
+<ol id="steps">
+<li data-i="0"><button class="head" type="button"><span class="num">1</span><span class="ttl">คอมพิวเตอร์สำหรับสั่งงาน</span><span class="st"></span></button>
+<div class="body">
+<p>ต้องเป็นคอมพิวเตอร์ <b>Windows</b> ที่ต่ออินเทอร์เน็ตได้</p>
+<div class="act"><button class="go" type="button">มีแล้ว ไปข้อต่อไป</button></div>
+</div></li>
+<li data-i="1"><button class="head" type="button"><span class="num">2</span><span class="ttl">บัญชี Claude AI แบบ Pro ขึ้นไป</span><span class="st"></span></button>
+<div class="body">
+<p>ดูวิธีสมัครตามวิดีโอนี้</p>
+<video src="claude-signup.mp4" controls playsinline preload="metadata"></video>
+<ul>
+<li>เข้า <a href="https://claude.ai" target="_blank" rel="noopener">claude.ai</a> แล้วกด <b>Continue with Google</b> เลือกบัญชี Google ของตัวเอง</li>
+<li>ติ๊กช่องยอมรับเงื่อนไข แล้วกด <b>Create account</b></li>
+<li>หน้าเลือกแพ็กเกจ กด <b>Get Pro plan</b></li>
+<li>เลือก <b>Pro monthly</b> (รายเดือน) กรอกชื่อ ที่อยู่ และบัตร แล้วกด <b>Subscribe</b></li>
+</ul>
+<div class="act"><button class="back" type="button">ย้อนกลับ</button><button class="go" type="button">มีแล้ว ไปข้อต่อไป</button></div>
+</div></li>
+<li data-i="2"><button class="head" type="button"><span class="num">3</span><span class="ttl">ติดตั้งแอป Claude for Desktop</span><span class="st"></span></button>
+<div class="body">
+<p>ดูวิธีโหลดตามวิดีโอนี้</p>
+<video src="claude-desktop.mp4" controls playsinline preload="metadata"></video>
+<ul>
+<li>เข้า <a href="https://claude.com/download" target="_blank" rel="noopener">claude.com/download</a> แล้วกด <b>Download for Windows</b></li>
+<li>เปิดไฟล์ที่โหลดมา เพื่อติดตั้งแอป</li>
+<li>เปิดแอป Claude แล้วเข้าสู่ระบบด้วยบัญชีจากข้อ 2</li>
+</ul>
+<div class="act"><button class="back" type="button">ย้อนกลับ</button><button class="go" type="button">ติดตั้งแล้ว ไปข้อต่อไป</button></div>
+</div></li>
+<li data-i="3"><button class="head" type="button"><span class="num">4</span><span class="ttl">รูปตัวการ์ตูน (Avatar) ของตัวเอง</span><span class="st"></span></button>
+<div class="body">
+<p>ดูวิธีสร้างตามวิดีโอนี้</p>
+<video src="chatgpt-avatar.mp4" controls playsinline preload="metadata"></video>
+<ul>
+<li>โหลดโลโก้ FairDee เก็บไว้ในเครื่อง (ปุ่มด้านล่าง)</li>
+<li>คัดลอกคำสั่ง (ปุ่มด้านล่าง)</li>
+<li>เปิด ChatGPT กด <b>+</b> แนบรูปถ่ายของตัวเอง และโลโก้ FairDee</li>
+<li>วางคำสั่งที่คัดลอกไว้ แล้วกดส่ง รอจนได้รูป</li>
+<li>กดที่รูป แล้วกด <b>Download</b> เก็บรูปทุกรูปไว้ในเครื่อง</li>
+</ul>
+<div class="logo"><img src="FairDee-logo.png" alt="โลโก้ FairDee" width="2000" height="571">
+<button class="tool" id="dl" type="button">โหลดโลโก้ FairDee</button>
+<p class="note" id="dlnote">ถ้ากดปุ่มแล้วไม่โหลด ให้คลิกขวาที่รูปโลโก้ แล้วเลือก "บันทึกรูปภาพเป็น" (Save image as)</p></div>
+<div class="prompt" id="prompt">ช่วยสร้าง รูป Avatar จำลองเหมือนตัวของฉัน ฉันจะแนบรูปให้โดยคุณต้องวิเคราะห์รูปแล้วเอาไปสร้างตัวการ์ตูนจำลองให้มีส่วนที่ดูแล้วเหมือนกันกับฉัน
+
+ทั้งนี้ ต้องสร้างรูปให้ออกมาใน Theme ตัวการ์ตูน Anime ญี่ปุ่น SD ให้มีความน่ารักขี้เล่น ดูเข้าถึงง่าย
+
+รูปที่กำหนดให้มี
+
+1. Avartar ใส่เสื้อยืด ที่มี logo FairDee ตามแนบ
+2. Avartar ใส่เสื้อสูททับเสื้อยืด ที่มี logo FairDee ตามแนบ
+3. ข้อ1 และข้อ2 ให้มี ท่าทางอย่างละ 5 ท่าทางให้ครอบคลุมในการเลือกไปใช้งาน
+
+
+ทำออกมาโดย Avatar แต่ละตัวเป็นตัวละ 1 รูป และเป็นพื้นหลังใส ไม่ใช่พื้นหลังขาว</div>
+<p><button class="tool" id="cp" type="button">คัดลอกคำสั่ง</button></p>
+<div class="act"><button class="back" type="button">ย้อนกลับ</button><button class="go" type="button">ได้รูปแล้ว ไปข้อต่อไป</button></div>
+</div></li>
+<li data-i="4"><button class="head" type="button"><span class="num">5</span><span class="ttl">บัญชี GitHub (ใช้โหลด Skill ตัดต่อวิดีโอ)</span><span class="st"></span></button>
+<div class="body">
+<p>ดูวิธีสมัครตามวิดีโอนี้</p>
+<video src="github-signup.mp4" controls playsinline preload="metadata"></video>
+<ul>
+<li>เข้า <a href="https://github.com" target="_blank" rel="noopener">github.com</a> แล้วกด <b>Sign up</b></li>
+<li>เลือกสมัครด้วยบัญชี Google แล้วกด <b>Continue</b></li>
+<li>ตั้ง <b>Username</b> แล้วเลือกประเทศ <b>Thailand</b></li>
+<li>กด <b>Create account</b></li>
+</ul>
+<div class="act"><button class="back" type="button">ย้อนกลับ</button><button class="go" type="button">สมัครแล้ว ไปข้อต่อไป</button></div>
+</div></li>
+<li data-i="5"><button class="head" type="button"><span class="num">6</span><span class="ttl">ส่งอีเมลบัญชี GitHub ให้เจ้าหน้าที่</span><span class="st"></span></button>
+<div class="body">
+<p>พิมพ์อีเมลที่ใช้สมัคร GitHub แล้วกดส่ง เจ้าหน้าที่จะใช้อีเมลนี้เปิดสิทธิ์ดาวน์โหลด</p>
+<label for="em">อีเมลที่ใช้สมัคร GitHub</label>
+<input id="em" name="em" type="email" autocomplete="email" inputmode="email">
+<p class="err" id="eerr"></p>
+<div class="act"><button class="back" type="button">ย้อนกลับ</button><button class="go" type="button">ส่งอีเมล</button></div>
+</div></li>
+</ol>
+<div class="fin" id="fin">ครบทั้ง 6 ข้อแล้ว พร้อมเรียนวันพุธที่ 23 ครับ</div>
+<p class="sync" id="sync"></p>
+</div>
+</div>
+</main>
+<script>
+{
+// วาง URL ของ Google Apps Script (ที่ลงท้ายด้วย /exec) ไว้ตรงนี้
+const SHEET_URL='';
+const items=[...document.querySelectorAll('#steps>li')],$=i=>document.getElementById(i);
+let me=null,done=[0,0,0,0,0,0],email='',open=0;
+const get=k=>{try{return JSON.parse(localStorage.getItem(k))}catch(e){return null}};
+const put=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
+const key=()=>'prep23:'+me.fm;
+const save=()=>put(key(),{done,email,pending:!!pending});
+let pending=false;
+let retry=0;
+const sync=async()=>{
+  if(!SHEET_URL||!me)return;
+  clearTimeout(retry);
+  const fm=me.fm,same=()=>me&&me.fm===fm;
+  pending=true;save();$('sync').textContent='กำลังบันทึก…';
+  try{
+    const r=await fetch(SHEET_URL,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({name:me.name,fm,done,email})});
+    const j=await r.json();
+    if(!same())return;
+    if(!j.ok)throw 0;
+    if(Array.isArray(j.done)){let ch=false;j.done.forEach((v,i)=>{if(v&&!done[i]){done[i]=1;ch=true}});if(j.email&&!email){email=j.email;if(!$('em').value.trim())$('em').value=email}if(ch){const nx=done.indexOf(0);open=nx<0?-1:nx;draw()}}
+    pending=false;save();$('sync').textContent='บันทึกแล้ว';
+  }catch(e){
+    if(!same())return;
+    $('sync').textContent='ยังบันทึกไม่สำเร็จ (เช็กอินเทอร์เน็ต) ระบบจะลองใหม่เองใน 15 วินาที';
+    retry=setTimeout(()=>{if(same())sync()},15000);
+  }
+};
+const draw=()=>{
+  const n=done.filter(Boolean).length;
+  items.forEach((li,i)=>{
+    li.classList.toggle('done',!!done[i]);
+    li.classList.toggle('open',i===open);
+    li.querySelector('.head').setAttribute('aria-expanded',i===open);
+    li.querySelector('.st').textContent=done[i]?'เสร็จแล้ว':'';
+    li.querySelector('.num').textContent=done[i]?'✓':i+1;
+  });
+  $('bar').style.width=(n/6*100)+'%';
+  $('cnt').textContent='ทำแล้ว '+n+' จาก 6 ข้อ';
+  $('fin').classList.toggle('show',n===6);
+};
+const start=()=>{
+  const st=get(key())||{};
+  done=Array.isArray(st.done)&&st.done.length===6?st.done:[0,0,0,0,0,0];
+  email=st.email||'';$('em').value=email;$('eerr').textContent='';
+  const nx=done.indexOf(0);open=nx<0?-1:nx;
+  $('whoname').textContent='คุณ'+me.name+' · รหัส FM '+me.fm;
+  $('login').hidden=true;$('app').hidden=false;$('who').hidden=false;$('prog').hidden=false;
+  draw();sync();
+};
+$('login').addEventListener('submit',e=>{
+  e.preventDefault();
+  const name=$('nm').value.trim().replace(/\s+/g,' '),fm=$('fm').value.trim().replace(/\s+/g,'').toUpperCase();
+  if(!name||!fm){$('lerr').textContent='กรุณากรอกทั้งชื่อและรหัส FM';return}
+  $('lerr').textContent='';me={name,fm};put('prep23-me',me);start();scrollTo(0,0);
+});
+$('logout').addEventListener('click',()=>{
+  try{localStorage.removeItem('prep23-me')}catch(e){}
+  clearTimeout(retry);me=null;$('nm').value='';$('fm').value='';$('sync').textContent='';$('eerr').textContent='';
+  $('login').hidden=false;$('app').hidden=true;$('who').hidden=true;$('prog').hidden=true;scrollTo(0,0);$('nm').focus();
+});
+items.forEach((li,i)=>{
+  li.querySelector('.head').addEventListener('click',()=>{open=open===i?-1:i;draw()});
+  li.querySelector('.go').addEventListener('click',()=>{
+    if(i===5){
+      const v=$('em').value.trim();
+      if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v)){$('eerr').textContent='กรุณาพิมพ์อีเมลให้ถูกต้อง เช่น somchai@gmail.com';$('em').focus();return}
+      $('eerr').textContent='';email=v;
+    }
+    done[i]=1;save();
+    const nx=done.indexOf(0);open=nx<0?-1:nx;draw();sync();
+    const t=open<0?$('fin'):items[open];
+    t.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth',block:'start'});
+  });
+  const b=li.querySelector('.back');
+  if(b)b.addEventListener('click',()=>{open=i-1;draw();items[open].scrollIntoView({block:'start'})});
+});
+const saved=get('prep23-me');
+if(saved&&saved.name&&saved.fm){me=saved;start()}
+const cp=document.getElementById('cp'),pr=document.getElementById('prompt');
+const flash=(b,t)=>{const o=b.dataset.t||(b.dataset.t=b.textContent);b.textContent=t;b.classList.add('ok');setTimeout(()=>{b.textContent=o;b.classList.remove('ok')},2500)};
+cp.addEventListener('click',async()=>{
+  try{await navigator.clipboard.writeText(pr.textContent);flash(cp,'คัดลอกแล้ว')}
+  catch(e){const r=document.createRange();r.selectNodeContents(pr);const s=getSelection();s.removeAllRanges();s.addRange(r);flash(cp,'เลือกข้อความแล้ว กด Ctrl+C')}
+});
+const dl=document.getElementById('dl');let dlx=null;
+dl.addEventListener('click',async()=>{
+  try{
+    if(!dlx)dlx=await (window.claude?.use?window.claude.use('downloads'):null);
+    if(!dlx){const a=document.createElement('a');a.href='FairDee-logo.png';a.download='FairDee-logo.png';document.body.appendChild(a);a.click();a.remove();document.getElementById('dlnote').style.fontWeight='700';flash(dl,'กำลังโหลด…');return}
+    const data=await (await fetch('FairDee-logo.png')).blob();
+    await dlx.save({filename:'FairDee-logo.png',data});flash(dl,'โหลดแล้ว');
+  }catch(e){document.getElementById('dlnote').style.fontWeight='700';flash(dl,'โหลดไม่ได้ ดูวิธีด้านล่าง')}
+});
+}
+</script>
+</body>
+</html>
